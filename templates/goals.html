@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Goals</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header>
+    <img src="/static/logo.png" class="logo-small">
+    <h1>Goals</h1>
+    <a href="/dashboard" class="btn-link">Back</a>
+  </header>
+  <div class="main-card">
+    <img src="/static/logo.png" alt="VitalSync Logo" class="logo">
+    <h2>Set Your Goals</h2>
+    <section class="scroll-section">
+      <form method="POST" action="/add_goal">
+        <input type="text" name="type" placeholder="Goal Type (e.g., steps, sleep)" required>
+        <input type="number" step="any" name="target" placeholder="Target Value" required>
+        <button type="submit">Add Goal</button>
+      </form>
+    </section>
+    <section class="scroll-section">
+      <h3>Active Goals</h3>
+      <table>
+        <tr><th>Type</th><th>Target</th><th>Remove</th></tr>
+        {% for goal in goals %}
+        <tr>
+          <td>{{ goal.Goal_Type }}</td>
+          <td>{{ goal.Custom_Target_Value }}</td>
+          <td>
+            <form method="POST" action="/remove_goal" style="margin: 0;">
+              <input type="hidden" name="goal_id" value="{{ goal.Setting_ID }}">
+              <button type="submit" style="width: auto; padding: 5px 10px; font-size: 1rem;">❌</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </table>
+    </section>
+  </div>
+</body>
+</html>

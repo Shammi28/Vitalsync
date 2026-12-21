@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Weekly Report</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header>
+    <img src="/static/logo.png" class="logo-small">
+    <h1>Weekly Summary</h1>
+    <a href="/dashboard" class="btn-link">Back</a>
+  </header>
+  <div class="main-card">
+    <h2>Your Week at a Glance</h2>
+    <section class="scroll-section card-grid">
+      <div class="card">
+        <h3>Total Sleep (hrs)</h3>
+        <p>{{ "%.2f"|format(sleep) }}</p>
+      </div>
+      <div class="card">
+        <h3>Avg Stress Level</h3>
+        <p class="{{ 'highlight-high' if stress > 60 else 'highlight-low' }}">{{ "%.2f"|format(stress) }}</p>
+      </div>
+      <div class="card">
+        <h3>Total Calories Burned</h3>
+        <p>{{ "%.2f"|format(calories) }}</p>
+      </div>
+      <div class="card">
+        <h3>Exercise Days</h3>
+        <p>{{ exercise_days }}</p>
+      </div>
+      <div class="card"> {# Added new card for Total Steps #}
+        <h3>Total Steps</h3>
+        <p>{{ steps }}</p>
+      </div>
+      <div class="card"> {# Added new card for Total Calories Eaten #}
+        <h3>Total Calories Eaten</h3>
+        <p>{{ "%.2f"|format(meals_cal) }}</p>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

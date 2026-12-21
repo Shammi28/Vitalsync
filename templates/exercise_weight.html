@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Exercise & Weight</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header>
+    <img src="/static/logo.png" class="logo-small">
+    <h1>Exercise & Weight Logs</h1>
+    <a href="/dashboard" class="btn-link">Back</a>
+  </header>
+  <div class="main-card">
+    <section class="scroll-section">
+      <h3>Add Exercise</h3>
+      <form method="POST" action="/exercise_weight">
+        <label>Date:</label>
+        <input type="date" name="session_date" required>
+        <input type="text" name="type" placeholder="Exercise Type" required>
+        <input type="number" name="duration" placeholder="Duration (min)" min="1" required>
+        <input type="number" name="calories" placeholder="Calories Burned" min="0" required>
+        <button type="submit">Add Exercise</button>
+      </form>
+      <h3>Exercise History</h3>
+      <table>
+        <tr><th>Date</th><th>Type</th><th>Duration (min)</th><th>Calories Burned</th></tr>
+        {% for ex in exercises %}
+        <tr><td>{{ ex.Session_Date }}</td><td>{{ ex.Exercise_Type }}</td><td>{{ ex.Duration }}</td><td>{{ ex.Calories_Burned }}</td></tr>
+        {% endfor %}
+      </table>
+    </section>
+    <section class="scroll-section">
+      <h3>Add Weight</h3>
+      <form method="POST" action="/exercise_weight">
+        <label>Date:</label>
+        <input type="date" name="record_date" required>
+        <input type="number" name="weight" placeholder="Weight (kg)" step="0.1" min="0" required>
+        <input type="number" name="bmr" placeholder="BMR (optional)" step="0.1" min="0">
+        <button type="submit">Add Weight</button>
+      </form>
+      <h3>Weight Logs</h3>
+      <table>
+        <tr><th>Date</th><th>Weight (kg)</th><th>BMR</th></tr>
+        {% for w in weights %}
+        <tr><td>{{ w.Record_Date }}</td><td>{{ w.Weight_KG }}</td><td>{{ w.BMR }}</td></tr>
+        {% endfor %}
+      </table>
+    </section>
+  </div>
+</body>
+</html>

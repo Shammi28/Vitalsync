@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Compare Users</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header>
+    <img src="/static/logo.png" class="logo-small">
+    <h1>Compare Users</h1>
+    <a href="/dashboard" class="btn-link">Back</a>
+  </header>
+  <div class="main-card">
+    <h2>User Comparison</h2>
+    <section class="scroll-section">
+      <canvas id="compareChart"></canvas>
+      <table>
+        <tr><th>Name</th><th>Avg Sleep</th><th>Avg Stress</th><th>Weight</th></tr>
+        {% for c in comparisons %}
+        <tr>
+          <td>{{ c.User_Name }}</td>
+          <td>{{ c.Avg_Sleep }}</td>
+          <td>{{ c.Avg_Stress }}</td>
+          <td>{{ c.Weight_KG }}</td>
+        </tr>
+        {% endfor %}
+      </table>
+    </section>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    const compareData = {{ comparisons|tojson }};
+    const ctx = document.getElementById('compareChart').getContext('2d');
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: compareData.map(u => u.User_Name),
+        datasets: [
+          {
+            label: 'Avg Sleep',
+            data: compareData.map(u => u.Avg_Sleep),
+            backgroundColor: '#6c63ffbb',
+          },
+          {
+            label: 'Avg Stress',
+            data: compareData.map(u => u.Avg_Stress),
+            backgroundColor: '#fbc2ebbb',
+          },
+          {
+            label: 'Weight',
+            data: compareData.map(u => u.Weight_KG),
+            backgroundColor: '#48c6efbb',
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { display: true, labels: { color: '#ffffff' } },
+          title: { display: false }
+        },
+        scales: {
+          x: { display: true, ticks: { color: '#ffffff' }, grid: { color: 'rgba(255, 255, 255, 0.1)' } },
+          y: { display: true, ticks: { color: '#ffffff' }, grid: { color: 'rgba(255, 255, 255, 0.1)' } }
+        }
+      }
+    });
+  </script>
+</body>
+</html>

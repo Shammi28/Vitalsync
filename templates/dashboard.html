@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard - VitalSync</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header>
+    <img src="/static/logo.png" class="logo-small">
+    <h1>Welcome, {{ user }}</h1>
+    <a href="/logout" class="btn-link">Logout</a>
+  </header>
+
+  <div class="main-card">
+    <img src="/static/logo.png" alt="VitalSync Logo" class="logo">
+    <h2>Dashboard</h2>
+
+    <section class="goal-circles">
+      <div class="circle-card"><p>Sleep</p><div class="circle sleep">{{ sleep }} hrs</div></div>
+      <div class="circle-card"><p>Steps</p><div class="circle steps">{{ steps }}</div></div>
+      <div class="circle-card"><p>Stress</p><div class="circle stress">{{ stress }}</div></div>
+      <div class="circle-card"><p>Deficit</p><div class="circle calories">{{ deficit }}</div></div>
+    </section>
+
+    <section class="scroll-section">
+      <h3>📂 Vital Pages</h3>
+      <div class="task-strip">
+        <a href="/goals" class="btn-link">🎯 Goals</a>
+        <a href="/meals" class="btn-link">🍱 Meals</a>
+        <a href="/sleep" class="btn-link">🛌 Sleep</a>
+        <a href="/stress" class="btn-link">😟 Stress</a>
+        <a href="/weekly" class="btn-link">📊 Weekly</a>
+        <a href="/exercise_weight" class="btn-link">🏋️ Weight + Exercise</a>
+        <a href="/compare" class="btn-link">📈 Compare</a>
+      </div>
+    </section>
+
+    <section class="scroll-section">
+      <h3>📄 Reports</h3>
+      <div class="task-strip">
+        <a href="/report/weight_summary" class="btn-link">📉 Weight Report</a>
+        <a href="/report/sleep_summary" class="btn-link">😴 Sleep Report</a>
+        <a href="/report/stress_summary" class="btn-link">🧠 Stress Report</a>
+        <a href="/report/exercise_summary" class="btn-link">💪 Exercise Report</a>
+        <a href="/report/meal_summary" class="btn-link">🥗 Meal Report</a>
+        <a href="/report/goals" class="btn-link">📝 Goal Report</a>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

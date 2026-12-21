@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Goal Completion Report</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header>
+    <img src="/static/logo.png" class="logo-small">
+    <h1>Goal Completion Report</h1>
+    <a href="/dashboard" class="btn-link">Back</a>
+  </header>
+  <div class="main-card">
+    <h2>Your Goal Report</h2>
+    <section class="scroll-section">
+      <h3>📊 Overall Performance</h3>
+      {# Updated to show Total_Goals and Goals_Completed #}
+      {% if overall and overall.Completion_Rate_Percent is defined and overall.Completion_Rate_Percent is not none %}
+      <p>✅ Overall Completion Rate: {{ "%.1f"|format(overall.Completion_Rate_Percent) }}%</p>
+      <p>Total Goals Tracked: {{ overall.Total_Goals }}</p>
+      <p>Goals Completed: {{ overall.Goals_Completed }}</p>
+      {% else %}
+      <p>No overall performance data.</p>
+      {% endif %}
+    </section>
+    
+    <section class="scroll-section">
+        <h3>❗ Most Missed Goal Type</h3>
+        {# Updated to show Total_Goals for missed goals #}
+        {% if top_missed and top_missed.Goal_Type is defined %}
+        <p>{{ top_missed.Goal_Type }} — {{ top_missed.Missed_Count }} missed out of {{ top_missed.Total_Goals }} attempts</p>
+        {% else %}
+        <p>No missed goal data.</p>
+        {% endif %}
+    </section>
+
+    <section class="scroll-section">
+      <h3>🎯 Daily Goal Summary (All Time)</h3> {# Changed from Last 14 Days to All Time as per backend query #}
+      {% if daily_summary and daily_summary|length > 0 %}
+      <table>
+        <tr><th>Date</th><th>Total</th><th>Completed</th></tr>
+        {% for g in daily_summary %}
+        <tr><td>{{ g.Record_Date.strftime('%Y-%m-%d') }}</td><td>{{ g.Total_Goals }}</td><td>{{ g.Goals_Completed }}</td></tr>
+        {% endfor %}
+      </table>
+      {% else %}
+      <p>No daily goal data available.</p>
+      {% endif %}
+    </section>
+
+    <section class="scroll-section">
+      <h3>🏅 Longest Streaks</h3>
+      {% if streaks and streaks|length > 0 %}
+      <table>
+        <tr><th>Goal</th><th>Streak (days)</th></tr>
+        {% for s in streaks %}
+        <tr><td>{{ s.Goal_Type }}</td><td>{{ s.Longest_Streak_In_Days }}</td></tr>
+        {% endfor %}
+      </table>
+      {% else %}
+      <p>No streak data available.</p>
+      {% endif %}
+    </section>
+
+    <section class="scroll-section">
+      <h3>📈 7-Day Rolling Completion Rate (Step Count)</h3> {# Added new section for rolling average #}
+      {% if rolling and rolling|length > 0 %}
+      <table>
+        <tr><th>Date</th><th>Goal Type</th><th>Rolling Rate</th></tr>
+        {% for r in rolling %}
+        <tr>
+          <td>{{ r.Record_Date.strftime('%Y-%m-%d') }}</td>
+          <td>{{ r.Goal_Type }}</td>
+          <td>{{ "%.1f"|format(r.Seven_Day_Rolling_Completion_Percent) }}%</td>
+        </tr>
+        {% endfor %}
+      </table>
+      {% else %}
+      <p>No rolling completion rate data available for step count.</p>
+      {% endif %}
+    </section>
+
+    <section class="scroll-section">
+      <h3>📉 Comparison to Your Average</h3>
+      {% if compare and compare|length > 0 %}
+      <table>
+        <tr><th>Goal</th><th>Your Rate</th><th>Overall Avg</th><th>Variance</th></tr> {# Added Overall Avg #}
+        {% for c in compare %}
+        <tr>
+          <td>{{ c.Goal_Type }}</td>
+          <td>{{ "%.1f"|format(c.Individual_Completion_Rate) }}%</td>
+          <td>{{ "%.1f"|format(c.User_Overall_Average_Rate) }}%</td> {# Display Overall Average #}
+          <td>{{ "%.1f"|format(c.Variance_From_Average) }}%</td>
+        </tr>
+        {% endfor %}
+      </table>
+      {% else %}
+      <p>No comparison data available.</p>
+      {% endif %}
+    </section>
+  </div>
+</body>
+</html>

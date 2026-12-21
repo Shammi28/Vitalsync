@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Stress Report</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header>
+    <img src="/static/logo.png" class="logo-small">
+    <h1>Stress Report</h1>
+    <a href="/dashboard" class="btn-link">Back</a>
+  </header>
+  <div class="main-card">
+      <h2>Stress Report</h2>
+      <section class="scroll-section">
+        <h3>Latest Reading</h3>
+        {% if latest %}
+        <p><strong>Time:</strong> {{ latest.Reading_DateTime }}</p>
+        <p><strong>Stress Level:</strong> {{ latest.Stress_Level }}</p>
+        {% else %}
+        <p>No latest stress reading available.</p>
+        {% endif %}
+      </section>
+
+      <section class="scroll-section">
+        <h3>Daily Stress Status</h3>
+        {% if mood_map %}
+        <table>
+          <tr><th>Date</th><th>Time</th><th>Level</th><th>Status</th></tr>
+          {% for m in mood_map %}
+          <tr>
+            <td>{{ m.Reading_Date.strftime('%Y-%m-%d') }}</td>
+            <td>{{ m.Reading_DateTime }}</td>
+            <td>{{ m.Stress_Level }}</td>
+            <td>{{ m.Stress_Status }}</td>
+          </tr>
+          {% endfor %}
+        </table>
+        {% else %}
+        <p>No daily stress data available.</p>
+        {% endif %}
+      </section>
+
+      <section class="scroll-section">
+        <h3>High Stress Days (> 70)</h3>
+        {% if high_stress %}
+        <table>
+          <tr><th>Time</th><th>Level</th></tr>
+          {% for h in high_stress %}
+          <tr>
+            <td>{{ h.Reading_DateTime }}</td>
+            <td>{{ h.Stress_Level }}</td>
+          </tr>
+          {% endfor %}
+        </table>
+        {% else %}
+        <p>No high stress readings found.</p>
+        {% endif %}
+      </section>
+
+      <section class="scroll-section">
+        <h3>Stress Spikes (Jump >= 30 in 2 hours)</h3>
+        {% if spikes %}
+        <table>
+          <tr><th>Current Time</th><th>Previous Time</th><th>Stress Jump</th></tr>
+          {% for s in spikes %}
+          <tr>
+            <td>{{ s.Current_Time.strftime('%Y-%m-%d %H:%M') }}</td>
+            <td>{{ s.Previous_Time.strftime('%Y-%m-%d %H:%M') }}</td>
+            <td>{{ s.Stress_Jump }}</td>
+          </tr>
+          {% endfor %}
+        </table>
+        {% else %}
+        <p>No significant stress spikes found.</p>
+        {% endif %}
+      </section>
+
+      <section class="scroll-section">
+        <h3>Hourly Average Stress</h3>
+        {% if hourly %}
+        <table>
+          <tr><th>Hour</th><th>Avg Stress Level</th></tr>
+          {% for h in hourly %}
+          <tr>
+            <td>{{ h.Hour_Label }}</td>
+            <td>{{ h.Avg_Stress_Level }}</td>
+          </tr>
+          {% endfor %}
+        </table>
+        {% else %}
+        <p>No hourly stress data available.</p>
+        {% endif %}
+      </section>
+
+      <section class="scroll-section">
+        <h3>Daily Average Stress by Weekday</h3>
+        {% if daily_avg %}
+        <table>
+          <tr><th>Weekday</th><th>Avg Stress</th></tr>
+          {% for d in daily_avg %}
+          <tr>
+            <td>{{ d.Weekday }}</td>
+            <td>{{ d.Avg_Stress }}</td>
+          </tr>
+          {% endfor %}
+        </table>
+        {% else %}
+        <p>No daily average stress data available.</p>
+        {% endif %}
+      </section>
+  </div>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Weight Summary Report</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header>
+      <img src="/static/logo.png" class="logo-small">
+      <h1>Weight Report</h1>
+      <a href="/dashboard" class="btn-link">Back</a>
+  </header>
+  <div class="main-card">
+    <h2>Weight Report</h2>
+    <section class="scroll-section">
+      <h3>Summary</h3>
+      <ul>
+        <li><strong>Maximum Weight:</strong> {{ "%.1f"|format(summary.Max_Weight) if summary.Max_Weight else 'N/A' }} kg</li>
+        <li><strong>Minimum Weight:</b> {{ "%.1f"|format(summary.Min_Weight) if summary.Min_Weight else 'N/A' }} kg</li>
+        <li><strong>7-Day Avg Weight:</strong> {{ "%.1f"|format(avg.Average_Weight_Last_7_Days) if avg.Average_Weight_Last_7_Days else 'N/A' }} kg</li>
+      </ul>
+    </section>
+
+    <section class="scroll-section">
+      <h3>Significant Weight Drops (> 0.5 kg)</h3>
+      {% if drops %}
+        <table>
+          <tr>
+            <th>Date</th>
+            <th>Previous Weight</th>
+            <th>Current Weight</th>
+            <th>Drop (kg)</th>
+          </tr>
+          {% for row in drops %}
+          <tr>
+            <td>{{ row.Curr_Date.strftime('%Y-%m-%d') }}</td>
+            <td>{{ "%.1f"|format(row.Previous_Weight) }}</td>
+            <td>{{ "%.1f"|format(row.Current_Weight) }}</td>
+            <td>{{ "%.1f"|format(row.Weight_Drop) }}</td>
+          </tr>
+          {% endfor %}
+        </table>
+      {% else %}
+        <p>No significant weight drops found.</p>
+      {% endif %}
+    </section>
+  </div>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Meal Report</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header>
+    <img src="/static/logo.png" class="logo-small">
+    <h1>Meal & Nutrition Report</h1>
+    <a href="/dashboard" class="btn-link">Back</a>
+  </header>
+  <div class="main-card">
+    <h2>Meal Report</h2>
+    <section class="scroll-section">
+      <h3>📈 Daily Calorie Trend</h3>
+      <canvas id="calorieChart"></canvas>
+    </section>
+
+    <section class="scroll-section">
+      <h3>🍱 Daily Calories by Meal Type</h3>
+      <table>
+        <tr><th>Date</th><th>Breakfast</th><th>Lunch</th><th>Dinner</th><th>Snack</th></tr>
+        {% for m in per_meal %}
+        <tr>
+          <td>{{ m.Meal_Date.strftime('%Y-%m-%d') }}</td>
+          <td>{{ m.Breakfast }}</td>
+          <td>{{ m.Lunch }}</td>
+          <td>{{ m.Dinner }}</td>
+          <td>{{ m.Snack }}</td>
+        </tr>
+        {% endfor %}
+      </table>
+    </section>
+
+    <section class="scroll-section">
+      <h3>📊 Daily Total Calories & Tip</h3>
+      <table>
+        <tr><th>Date</th><th>Total</th><th>Tip</th></tr>
+        {% for t in total_cal %}
+        <tr><td>{{ t.Meal_Date.strftime('%Y-%m-%d') }}</td><td>{{ t.Total_Calories }}</td><td>{{ t.Health_Tip }}</td></tr> {# Added Health_Tip #}
+        {% endfor %}
+      </table>
+    </section>
+
+    <section class="scroll-section">
+        <h3>⛔ Skipped Meals</h3>
+        {% if skipped %}
+        <ul>
+          {% for s in skipped %}
+          <li>{{ s.Meal_Date.strftime('%Y-%m-%d') }} → {{ s.Skipped_Meal }}</li> {# Updated to use Skipped_Meal #}
+          {% endfor %}
+        </ul>
+        {% else %}
+        <p>✅ No skipped meals found.</p>
+        {% endif %}
+    </section>
+
+    <section class="scroll-section">
+      <h3>🍽️ Skipped Dinner Commentary</h3>
+      {% if missed_dinner %}
+      <ul>
+        {% for d in missed_dinner %}
+        <li>{{ d.Meal_Date.strftime('%Y-%m-%d') }} → {{ d.Note }}</li> {# Added new section for missed_dinner #}
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p>✅ No skipped dinners found.</p>
+      {% endif %}
+    </section>
+
+    <section class="scroll-section">
+      <h3>🏆 Food Calorie Ranking</h3>
+      <table>
+        <tr><th>Food Name</th><th>Calories</th><th>Calorie Vibe</th></tr> {# Added Calorie Vibe #}
+        {% for f in ranked_foods %}
+        <tr><td>{{ f.Food_Name }}</td><td>{{ f.Calories }}</td><td>{{ f.Calorie_Vibe }}</td></tr> {# Added Calorie_Vibe #}
+        {% endfor %}
+      </table>
+    </section>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    const calorieLabels = {{ total_cal | map(attribute='Meal_Date') | list | tojson }};
+    const calorieData = {{ total_cal | map(attribute='Total_Calories') | list | tojson }};
+    const ctx = document.getElementById('calorieChart').getContext('2d');
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: calorieLabels,
+            datasets: [{
+                label: 'Total Calories',
+                data: calorieData,
+                borderColor: '#00ccff',
+                backgroundColor: 'rgba(0, 204, 255, 0.2)',
+                fill: true
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: { legend: { display: true, labels: { color: '#ffffff' } } },
+            scales: {
+              x: { display: true, ticks: { color: '#ffffff' }, grid: { color: 'rgba(255, 255, 255, 0.1)' } },
+              y: { display: true, ticks: { color: '#ffffff' }, grid: { color: 'rgba(255, 255, 255, 0.1)' } }
+            }
+        }
+    });
+  </script>
+</body>
+</html>

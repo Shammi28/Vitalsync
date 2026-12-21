@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Sleep Report</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header>
+    <img src="/static/logo.png" class="logo-small">
+    <h1>Sleep Summary</h1>
+    <a href="/dashboard" class="btn-link">Back</a>
+  </header>
+  <div class="main-card">
+    <h2>Sleep Report</h2>
+    <section class="scroll-section">
+      <h3>🌙 Top Sleep Day</h3>
+      {% if latest %}
+          <p>{{ latest.Sleep_Date.strftime('%Y-%m-%d') }}: {{ latest.Total_Sleep_Hours }} hrs</p>
+      {% else %}
+          <p>No sleep data found.</p>
+      {% endif %}
+    </section>
+
+    <section class="scroll-section">
+      <h3>📊 Averages</h3>
+      <p>Avg per Session: {{ avg_session.Avg_Session_Duration_Hours or 0 }} hrs</p>
+      <p>Avg per Day: {{ "%.2f"|format(avg_day) }} hrs</p>
+    </section>
+
+    <section class="scroll-section">
+        <h3>👍 Days Over 8 hrs: {{ over_8 }} | 👎 Days Under 8 hrs: {{ under_8 }}</h3>
+    </section>
+
+    <section class="scroll-section">
+      <h3>⏰ Sleep Duration History</h3>
+      <table>
+        <tr><th>Date</th><th>Total Hours</th></tr>
+        {% for row in all_days %}
+        <tr><td>{{ row.Sleep_Date.strftime('%Y-%m-%d') }}</td><td>{{ row.Total_Sleep_Hours }}</td></tr>
+        {% endfor %}
+      </table>
+    </section>
+
+    <section class="scroll-section">
+      <h3>☀️ Wakeups > 1</h3>
+      <table>
+        <tr><th>Date</th><th>Wakeups</th></tr>
+        {% for row in wakeups %}
+        <tr><td>{{ row.Sleep_Date.strftime('%Y-%m-%d') }}</td><td>{{ row.Wakeups_Over_One }}</td></tr>
+        {% endfor %}
+      </table>
+    </section>
+
+    <section class="scroll-section">
+      <h3>📈 Sleep Chart</h3>
+      <canvas id="sleepChart"></canvas>
+    </section>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    const sleepLabels = {{ sleep_dates|tojson }};
+    const sleepData = {{ sleep_hours|tojson }};
+    const ctx = document.getElementById('sleepChart').getContext('2d');
+    new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: sleepLabels,
+        datasets: [{
+          label: 'Sleep Hours',
+          data: sleepData,
+          borderColor: '#4CAF50',
+          backgroundColor: 'rgba(76, 175, 80, 0.2)',
+          fill: true,
+          tension: 0.3
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { display: true, labels: { color: '#ffffff' } } },
+        scales: {
+          x: { display: true, ticks: { color: '#ffffff' }, grid: { color: 'rgba(255, 255, 255, 0.1)' } },
+          y: { display: true, ticks: { color: '#ffffff' }, grid: { color: 'rgba(255, 255, 255, 0.1)' } }
+        }
+      }
+    });
+  </script>
+</body>
+</html>

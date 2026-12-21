@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login - VitalSync</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <header>
+    <img src="/static/logo.png" class="logo-small">
+    <h1>VitalSync Login</h1>
+  </header>
+  <div class="main-card" style="max-width: 400px;">
+    <img src="/static/logo.png" alt="VitalSync Logo" class="logo">
+    <h2>Login</h2>
+    <form action="/login" method="POST" autocomplete="off" style="width: 100%;">
+      <div class="input-group">
+        <i class="fa fa-envelope"></i>
+        <input type="email" name="email" placeholder="Email" required>
+      </div>
+      <div class="input-group">
+        <i class="fa fa-lock"></i>
+        <input type="password" name="password" placeholder="Password" required>
+      </div>
+      <button type="submit" class="login-btn">LOGIN</button>
+    </form>
+    <div style="margin-top: 1.2rem;">Don't have an account?<a href="/register" style="color: #fff; font-weight: 700; text-decoration: none; margin-left: 4px;"> SIGN UP</a></div>
+  </div>
+</body>
+</html>

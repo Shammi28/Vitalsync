@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Stress Tracker</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header>
+    <img src="/static/logo.png" class="logo-small">
+    <h1>Stress Tracker</h1>
+    <a href="/dashboard" class="btn-link">Back</a>
+  </header>
+  <div class="main-card">
+    <img src="/static/logo.png" alt="VitalSync Logo" class="logo">
+    <h2>Log Your Stress</h2>
+    <section class="scroll-section">
+      <h3>Add Stress Reading</h3>
+      <form method="POST" action="/stress">
+        <label>Stress Level (0-100):</label>
+        <input type="number" name="stress_level" min="0" max="100" required>
+        <button type="submit">Add Reading</button>
+      </form>
+    </section>
+    <section class="scroll-section">
+      <h3>Stress History</h3>
+      {% if stress_data %}
+      <table>
+        <tr><th>Time</th><th>Level</th><th>Status</th></tr>
+        {% for s in stress_data %}
+        <tr>
+          <td>{{ s.time }}</td>
+          <td>{{ s.level }}</td>
+          <td>{{ s.Stress_Status }}</td> {# Added Stress_Status #}
+        </tr>
+        {% endfor %}
+      </table>
+      {% else %}
+      <p>No stress readings logged yet.</p>
+      {% endif %}
+    </section>
+  </div>
+</body>
+</html>

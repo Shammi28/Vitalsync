@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Exercise Report</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header>
+    <img src="/static/logo.png" class="logo-small">
+    <h1>Exercise Report</h1>
+    <a href="/dashboard" class="btn-link">Back</a>
+  </header>
+  <div class="main-card">
+      <h2>Exercise Report</h2>
+      <section class="scroll-section">
+        <h3>🔥 Calories Burned Trend</h3>
+        <canvas id="exerciseChart"></canvas>
+      </section>
+
+      <section class="scroll-section">
+        <h3>🏋️ All Sessions</h3>
+        <table>
+          <tr><th>Date</th><th>Type</th><th>Duration (min)</th><th>Calories</th></tr>
+          {% for s in sessions %}
+          <tr>
+            <td>{{ s.Session_Date.strftime('%Y-%m-%d') }}</td>
+            <td>{{ s.Exercise_Type or '-' }}</td>
+            <td>{{ s.Duration or '-' }}</td>
+            <td>{{ s.Calories_Burned or '-' }}</td>
+          </tr>
+          {% endfor %}
+        </table>
+      </section>
+
+      <section class="scroll-section">
+        <h3>🔥Daily Mood & Burn</h3>
+        <table>
+          <tr><th>Date</th><th>Calories</th><th>Mood</th></tr>
+          {% for m in mood_days %}
+          <tr>
+            <td>{{ m.Session_Date.strftime('%Y-%m-%d') }}</td>
+            <td>{{ m.Total_Burned_Calories }}</td>
+            <td>{{ m.Workout_Mood }}</td>
+          </tr>
+          {% endfor %}
+        </table>
+      </section>
+
+      <section class="scroll-section">
+        <h3>📈 Averages per Type</h3>
+        <table>
+          <tr><th>Type</th><th>Avg Duration</th><th>Avg Calories</th></tr>
+          {% for a in averages %}
+          <tr>
+            <td>{{ a.Exercise_Type }}</td>
+            <td>{{ "%.1f"|format(a.Avg_Duration_Minutes) }}</td>
+            <td>{{ "%.1f"|format(a.Avg_Calories_Burned) }}</td>
+          </tr>
+          {% endfor %}
+        </table>
+      </section>
+
+      <section class="scroll-section">
+        <h3>🛌 Rest Days</h3>
+        <ul>
+          {% for r in rest_days %}
+          <li>{{ r.Session_Date.strftime('%Y-%m-%d') }}</li> {# Changed from r.Rest_Date to r.Session_Date #}
+          {% else %}
+          <li>No rest days found.</li>
+          {% endfor %}
+        </ul>
+      </section>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    const exerciseLabels = {{ mood_days | map(attribute='Session_Date') | list | tojson }};
+    const exerciseData = {{ mood_days | map(attribute='Total_Burned_Calories') | list | tojson }};
+    const ctx = document.getElementById('exerciseChart').getContext('2d');
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: exerciseLabels,
+            datasets: [{
+                label: 'Calories Burned',
+                data: exerciseData,
+                backgroundColor: '#ff9800bb'
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: { legend: { display: true, labels: { color: '#ffffff' } } },
+            scales: {
+                x: { display: true, ticks: { color: '#ffffff' }, grid: { color: 'rgba(255, 255, 255, 0.1)' } },
+                y: { display: true, ticks: { color: '#ffffff' }, grid: { color: 'rgba(255, 255, 255, 0.1)' } }
+            }
+        }
+    });
+  </script>
+</body>
+</html>

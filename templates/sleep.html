@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Sleep</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header>
+    <img src="/static/logo.png" class="logo-small">
+    <h1>Sleep Records</h1>
+    <a href="/dashboard" class="btn-link">Back</a>
+  </header>
+  <div class="main-card">
+    <img src="/static/logo.png" alt="VitalSync Logo" class="logo">
+    <h2>Log Your Sleep</h2>
+    <section class="scroll-section">
+      <h3>Add Sleep Session</h3>
+      <form method="POST" action="/sleep">
+        <label>Start Time:</label>
+        <input type="datetime-local" name="start_time" required>
+        <label>End Time:</label>
+        <input type="datetime-local" name="end_time" required>
+        <input type="number" name="wake_count" placeholder="Wake Count" min="0">
+        <button type="submit">Add Sleep</button>
+      </form>
+    </section>
+    <section class="scroll-section">
+      <h3>Sleep Sessions</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Start Time</th>
+            <th>End Time</th>
+            <th>Hours Slept</th>
+            <th>Wake Count</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in sleep_data %}
+          <tr>
+            <td>{{ row.date.strftime('%Y-%m-%d') }}</td>
+            <td>{{ row.start_time.strftime('%H:%M') }}</td>
+            <td>{{ row.end_time.strftime('%H:%M') }}</td>
+            <td>{{ row.hours }}</td>
+            <td>{{ row.wake_count }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+  </div>
+</body>
+</html>
